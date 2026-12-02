@@ -14,14 +14,13 @@
     <style>
         /* === スマホ横揺れ（水平スクロール）完全防止 === */
         html, body {
-            overflow-x: hidden; /* 横方向のはみ出しを強制的に隠して揺れを防ぐ */
+            overflow-x: hidden;
             width: 100%;
         }
         *, *::before, *::after {
-            box-sizing: border-box; /* 余白（padding）を含めて100%に収める */
+            box-sizing: border-box;
         }
-        /* 長いURLやテキストが画面外にはみ出さないように強制改行 */
-        .whats-new-flat .text, .cool-dl dd {
+        .whats-new-flat .text, .cool-dl dd, .footer-org-info dd {
             overflow-wrap: break-word;
             word-wrap: break-word;
             word-break: break-word;
@@ -48,12 +47,6 @@
         .whats-new-flat::-webkit-scrollbar-track { background: #f8fafc; border-radius: 0 8px 8px 0; border-left: 1px solid #e2e8f0; }
         .whats-new-flat::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
         .whats-new-flat::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        
-        @media (max-width: 576px) {
-            .whats-new-flat li { flex-direction: column; padding: 12px 15px !important; }
-            .whats-new-flat .date { margin-bottom: 4px !important; font-size: 0.9rem; }
-            .whats-new-flat .text { font-size: 0.95rem; line-height: 1.5; }
-        }
 
         /* 開催概要 ＆ ポスターレイアウト */
         .overview-wrapper { display: flex; gap: 30px; align-items: stretch; margin-top: 20px; }
@@ -82,40 +75,70 @@
         .banner-link-card.placeholder { border: 2px dashed #cbd5e1; background: #f8fafc; color: #94a3b8; font-weight: normal; padding: 10px; }
         .banner-link-card.placeholder:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.05); border-color: var(--primary-color); color: var(--primary-color); }
 
-        @media (max-width: 992px) {
-            .banner-container-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
-            .overview-wrapper { flex-direction: column; }
-            .overview-poster { margin-top: 20px; }
+        /* === 三重県観光情報セクション === */
+        .tourism-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
         }
-        @media (max-width: 576px) { 
-            .banner-container-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } 
-            .banner-link-card { font-size: 0.75rem; } 
-            .cool-dl { grid-template-columns: 1fr; gap: 8px; }
-            .cool-dl dd { padding-bottom: 15px; }
-            .overview-info { padding: 20px; }
+        .tourism-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 25px 20px;
+            text-align: center;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
         }
-
-        /* === 後援セクション・フッターのはみ出し完全防止 === */
-        /* フッターの長いテキストを画面端で強制的に折り返す */
-        .footer-info p {
-            overflow-wrap: break-word;
-            word-break: auto-phrase;
-            word-wrap: break-word;
+        .tourism-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: #3498db;
         }
-
-        @media (max-width: 576px) {
-            /* フッターの文字サイズをスマホ向けに微調整 */
-            .footer-info p {
-                font-size: 0.9rem;
-                line-height: 1.6;
-            }
-            /* 後援バナー（3社）をスマホでは1列（縦並び）にしてはみ出しを防ぐ */
-            .supporter .banner-container-grid {
-                grid-template-columns: 1fr;
-                gap: 15px;
-            }
+        .tourism-card-icon {
+            font-size: 2.2rem;
+            color: #3498db;
+            margin-bottom: 12px;
         }
-        /* ======================================= */
+        .tourism-card-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        .tourism-card-desc {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        .tourism-card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #3498db;
+        }
+        .tourism-banner-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 60px;
+            margin-bottom: 12px;
+        }
+        .tourism-banner-wrap img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
 
         /* === フッター組織情報のモダンレイアウト === */
         .footer-org-info { 
@@ -128,14 +151,37 @@
             font-size: 0.85rem; 
             margin-top: 15px; 
             margin-bottom: 2px; 
-            border-left: 3px solid #3498db; /* 左側に青いアクセントライン */
+            border-left: 3px solid #3498db; 
             padding-left: 8px; 
             opacity: 0.9;
         }
         .footer-org-info dd { 
-            margin: 0 0 0 11px; /* 少しだけ字下げして階層を見やすく */
+            margin: 0 0 0 11px; 
         }
-        /* ======================================= */
+
+        /* === レスポンシブ調整 === */
+        @media (max-width: 992px) {
+            .banner-container-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+            .overview-wrapper { flex-direction: column; }
+            .overview-poster { margin-top: 20px; }
+        }
+        @media (max-width: 768px) {
+            .tourism-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+        @media (max-width: 576px) { 
+            .whats-new-flat li { flex-direction: column; padding: 12px 15px !important; }
+            .whats-new-flat .date { margin-bottom: 4px !important; font-size: 0.9rem; }
+            .whats-new-flat .text { font-size: 0.95rem; line-height: 1.5; }
+            .banner-container-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } 
+            .banner-link-card { font-size: 0.75rem; } 
+            .cool-dl { grid-template-columns: 1fr; gap: 8px; }
+            .cool-dl dd { padding-bottom: 15px; }
+            .overview-info { padding: 20px; }
+            .supporter .banner-container-grid { grid-template-columns: 1fr; gap: 15px; }
+        }
     </style>
 </head>
 <body>
@@ -168,6 +214,18 @@
         <section class="whats-new container">
             <h2 class="section-title">What's New</h2>
             <ul class="whats-new-flat">
+                <li>
+                    <span class="date">2026.12.01</span>
+                    <span class="text">
+                        <a href="#tourism-info">三重県観光情報</a>を追加いたしました！<a href="https://www.kankomie.or.jp/" target="_blank" rel="noopener noreferrer">観光三重 <i class="fas fa-external-link-alt" style="font-size: 0.85em;"></i></a> やデジタルガイドブック、本サイト内の<a href="venue.html#model-course">三重満喫トリップガイド</a>を参考に、学会前後の松阪・三重観光もぜひお楽しみください。
+                    </span>
+                </li>
+                <li>
+                    <span class="date">2026.12.01</span>
+                    <span class="text">
+                        一般演題の募集を終了いたしました。多数のご応募をいただき、誠にありがとうございました！採択結果および発表詳細につきましては、決定次第順次ご案内いたします。
+                    </span>
+                </li>
                 <li>
                     <span class="date">2026.11.18</span>
                     <span class="text">
@@ -278,6 +336,10 @@
 
                 <a href="exhibition.html#sponsor-ebmc" class="banner-link-card">
                     <img src="images/sponsor_ebmc.png" alt="イービーエム株式会社">   
+                </a>
+                
+                <a href="exhibition.html#sponsor-aw-east" class="banner-link-card">
+                    <img src="images/sponsor_aw_east.png" alt="エア・ウォーター東日本株式会社">
                 </a>
 
                 <a href="exhibition.html#sponsor-awl" class="banner-link-card">
@@ -416,6 +478,10 @@
                     <img src="images/sponsor_helpfeel.png" alt="株式会社Helpfeel">   
                 </a>
 
+                <a href="exhibition.html#sponsor-hoya" class="banner-link-card">
+                    <img src="images/sponsor_hoya.png" alt="HOYA Technosurgical株式会社">
+                </a>
+
                 <a href="exhibition.html#sponsor-masudaika" class="banner-link-card">
                     <img src="images/sponsor_masudaika.png" alt="株式会社増田医科器械">
                 </a>
@@ -468,7 +534,7 @@
             </div>
         </section>
 
-        <section class="supporter container" style="margin-top: 60px; margin-bottom: 80px;">
+        <section class="supporter container" style="margin-top: 60px;">
             <h2 class="section-title">後援</h2>
             <div class="banner-container-grid">
                 
@@ -486,12 +552,50 @@
                 
             </div>
         </section>
+
+        <section id="tourism-info" class="tourism container" style="margin-top: 60px; margin-bottom: 80px;">
+            <h2 class="section-title">三重県観光情報</h2>
+            <div class="tourism-grid">
+                
+                <!-- 1. 観光三重 公式バナー -->
+                <a href="https://www.kankomie.or.jp/" target="_blank" rel="noopener noreferrer" class="tourism-card">
+                    <div>
+                        <div class="tourism-banner-wrap">
+                            <img src="https://www.kankomie.or.jp/about/images/kankomie_nb1" alt="観光三重">
+                        </div>
+                        <div class="tourism-card-title">三重県観光連盟「観光三重」</div>
+                        <p class="tourism-card-desc">松阪牛や伊勢神宮など、三重県の最新観光スポット・グルメ情報が満載の公式サイトです。</p>
+                    </div>
+                    <span class="tourism-card-btn">公式サイトを見る <i class="fas fa-external-link-alt"></i></span>
+                </a>
+
+                <!-- 2. 三重県観光ガイドBOOK -->
+                <a href="https://www.kankomie.or.jp/special/digitalbook/guide2026/#page=1" target="_blank" rel="noopener noreferrer" class="tourism-card">
+                    <div>
+                        <div class="tourism-card-icon"><i class="fas fa-book-open"></i></div>
+                        <div class="tourism-card-title">三重県観光ガイドBOOK</div>
+                        <p class="tourism-card-desc">エリア別の見どころや特産品をスマホ・PCから手軽にチェックできるデジタルガイドブックです。</p>
+                    </div>
+                    <span class="tourism-card-btn">デジタルブックを開く <i class="fas fa-external-link-alt"></i></span>
+                </a>
+
+                <!-- 3. サイト内：三重満喫トリップガイド -->
+                <a href="venue.html#model-course" class="tourism-card">
+                    <div>
+                        <div class="tourism-card-icon"><i class="fas fa-map-marked-alt"></i></div>
+                        <div class="tourism-card-title">三重満喫トリップガイド</div>
+                        <p class="tourism-card-desc">大会事務局おすすめの松阪・伊勢志摩モデルコースや会場周辺のグルメ情報をご紹介しています。</p>
+                    </div>
+                    <span class="tourism-card-btn">モデルコースを見る <i class="fas fa-chevron-right"></i></span>
+                </a>
+
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-info">
-                <!-- かっこよく整えたリスト構造（dl/dt/dd）に変更 -->
                 <dl class="footer-org-info">
                     <dt>主催</dt>
                     <dd>手術室臨床工学技士(OR-CET)情報交換会</dd>

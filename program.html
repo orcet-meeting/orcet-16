@@ -159,7 +159,7 @@
             display: block;
         }
 
-        /* --- 登壇者情報のレイアウト（修正版） --- */
+        /* --- 登壇者情報のレイアウト --- */
         .speakers-box {
             background: #f8f9fa;
             border-radius: 8px;
@@ -173,8 +173,8 @@
         
         .speaker-row {
             margin-bottom: 10px;
-            display: flex;        /* フレックスボックスで横並びに */
-            align-items: baseline; /* テキストの下端を揃える */
+            display: flex;
+            align-items: baseline;
         }
         .speaker-row:last-child {
             margin-bottom: 0;
@@ -188,14 +188,14 @@
         .speaker-role {
             font-weight: 700;
             color: #555;
-            white-space: nowrap; /* 不自然な改行を防ぐ */
-            margin-right: 10px;  /* 右側の余白 */
-            flex-shrink: 0;      /* 幅が潰れるのを防ぐ */
+            white-space: nowrap;
+            margin-right: 10px;
+            flex-shrink: 0;
         }
         
         .speaker-info {
             display: flex;
-            flex-wrap: wrap;     /* 所属が長い場合は折り返す */
+            flex-wrap: wrap;
             align-items: baseline;
         }
 
@@ -203,7 +203,7 @@
             font-size: 1rem;
             color: #333;
             font-weight: 700;
-            white-space: nowrap; /* 氏名での改行を防ぐ */
+            white-space: nowrap;
         }
         .speaker-affil {
             font-size: 0.85rem;
@@ -232,7 +232,6 @@
             .timeline-item::before { left: -9px; width: 14px; height: 14px; border-width: 3px; }
             .session-title { font-size: 1.15rem; }
             
-            /* スマホでは縦並びに変更して見やすく */
             .speaker-row {
                 flex-direction: column;
             }
@@ -248,26 +247,6 @@
                 display: block;
             }
         }
-
-        /* === フッター組織情報のモダンレイアウト === */
-        .footer-org-info { 
-            margin: 0 0 20px 0; 
-            font-size: 0.95rem; 
-            line-height: 1.8; 
-        }
-        .footer-org-info dt { 
-            font-weight: 700; 
-            font-size: 0.85rem; 
-            margin-top: 15px; 
-            margin-bottom: 2px; 
-            border-left: 3px solid #3498db; /* 左側に青いアクセントライン */
-            padding-left: 8px; 
-            opacity: 0.9;
-        }
-        .footer-org-info dd { 
-            margin: 0 0 0 11px; /* 少しだけ字下げして階層を見やすく */
-        }
-        /* ======================================= */
     </style>
 </head>
 <body>
@@ -361,20 +340,39 @@
                 </div>
             </div>
 
-            <!-- 休憩 -->
-            <div class="timeline-item break">
-                <div class="timeline-time">11:10 - 11:20</div>
+            <!-- 一般演題② -->
+            <div class="timeline-item">
+                <div class="timeline-time">11:10 - 11:45</div>
                 <div class="timeline-content">
-                    <i class="fas fa-coffee"></i> 休憩（軽食引き換え）
+                    <span class="badge badge-general"><i class="fas fa-chalkboard-teacher"></i> 一般演題②</span>
+                    <h3 class="session-title" style="color: #ccc;">（演題調整中）</h3>
+                </div>
+            </div>
+
+            <!-- 休憩・メーカー展示 -->
+            <div class="timeline-item">
+                <div class="timeline-time">11:45 - 12:15</div>
+                <div class="timeline-content">
+                    <span class="badge badge-exhibition"><i class="fas fa-box-open"></i> 休憩・展示</span>
+                    <h3 class="session-title">休憩（軽食引き換え）・メーカー展示</h3>
+                    <div class="speakers-box" style="border-left-color: #9b59b6;">
+                        <div class="speaker-row">
+                            <span class="speaker-role"><i class="fas fa-map-marker-alt" style="color: #9b59b6; margin-right: 4px;"></i>展示会場：</span>
+                            <div class="speaker-info">
+                                <span class="speaker-name">2F 人材育成室</span>
+                                <span class="speaker-affil">（ぜひメーカー展示をご覧ください）</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <!-- ランチョンセミナー -->
             <div class="timeline-item">
-                <div class="timeline-time">11:20 - 12:00</div>
+                <div class="timeline-time">12:15 - 13:05</div>
                 <div class="timeline-content">
                     <span class="badge badge-luncheon"><i class="fas fa-utensils"></i> ランチョンセミナー：テルモ株式会社</span>
-                    <h3 class="session-title">麻酔（仮）</h3>
+                    <h3 class="session-title">麻酔・集中治療における臨床工学技士との協働<br>ータスクシフトの現在地とこれからー</h3>
 
                     <!-- ▼ ポスター画像枠 ▼ -->
                     <!--
@@ -395,25 +393,24 @@
                             <span class="speaker-role">演者：</span>
                             <div class="speaker-info">
                                 <span class="speaker-name">中村 智之</span>
-                                <span class="speaker-affil">（藤田医科大学病院 麻酔科・ペインクリニック 教授）</span>
+                                <span class="speaker-affil">（藤田医科大学医学部 麻酔・集中治療医学講座 主任教授）</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- メーカー展示 -->
-            <div class="timeline-item">
-                <div class="timeline-time">12:00 - 12:30</div>
+            <!-- 休憩 -->
+            <div class="timeline-item break">
+                <div class="timeline-time">13:05 - 13:15</div>
                 <div class="timeline-content">
-                    <span class="badge badge-exhibition"><i class="fas fa-box-open"></i> 展示</span>
-                    <h3 class="session-title">【メーカー展示をご覧ください】</h3>
+                    <i class="fas fa-coffee"></i> 休憩
                 </div>
             </div>
 
             <!-- 協賛セミナー② -->
             <div class="timeline-item">
-                <div class="timeline-time">12:30 - 13:00</div>
+                <div class="timeline-time">13:15 - 13:45</div>
                 <div class="timeline-content">
                     <span class="badge badge-seminar"><i class="fas fa-handshake"></i> 協賛セミナー②：フクダ電子株式会社</span>
                     <h3 class="session-title">周術期における医療安全（仮）</h3>
@@ -444,18 +441,9 @@
                 </div>
             </div>
 
-            <!-- 一般演題② -->
-            <div class="timeline-item">
-                <div class="timeline-time">13:00 - 13:35</div>
-                <div class="timeline-content">
-                    <span class="badge badge-general"><i class="fas fa-chalkboard-teacher"></i> 一般演題②</span>
-                    <h3 class="session-title" style="color: #ccc;">（演題調整中）</h3>
-                </div>
-            </div>
-
             <!-- 休憩 -->
             <div class="timeline-item break">
-                <div class="timeline-time">13:35 - 13:45</div>
+                <div class="timeline-time">13:45 - 13:55</div>
                 <div class="timeline-content">
                     <i class="fas fa-coffee"></i> 休憩
                 </div>
@@ -463,7 +451,7 @@
 
             <!-- 大激論企画 -->
             <div class="timeline-item">
-                <div class="timeline-time">13:45 - 15:00</div>
+                <div class="timeline-time">13:55 - 15:10</div>
                 <div class="timeline-content" style="border: 2px solid #ffdfdf;">
                     <span class="badge badge-special"><i class="fas fa-fire"></i> 特別企画</span>
                     <h3 class="session-title special-title">ここだけの話！みんなでOR-CET大激論<br>〜スマホで参加する、NGなしのぶっちゃけ祭〜</h3>
@@ -495,7 +483,7 @@
 
             <!-- 閉会挨拶 & 次回大会長 -->
             <div class="timeline-item">
-                <div class="timeline-time">15:00</div>
+                <div class="timeline-time">15:10</div>
                 <div class="timeline-content">
                     <span class="badge badge-opening"><i class="fas fa-flag-checkered"></i> 閉会挨拶・引継ぎ</span>
                     <div class="speakers-box">
@@ -510,7 +498,7 @@
                             <span class="speaker-role">次回大会長挨拶：</span>
                             <div class="speaker-info">
                                 <span class="speaker-name">野澤 隆志</span>
-                                <span class="speaker-affil">（杏林大学医学部付属病院 臨床工学室 主任）</span>
+                                <span class="speaker-affil">（杏林大学医学部付属病院 臨床工学室 係長）</span>
                             </div>
                         </div>
                     </div>
@@ -531,30 +519,12 @@
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-info">
-                <!-- かっこよく整えたリスト構造（dl/dt/dd）に変更 -->
-                <dl class="footer-org-info">
-                    <dt>主催</dt>
-                    <dd>手術室臨床工学技士(OR-CET)情報交換会</dd>
-                    
-                    <dt>後援</dt>
-                    <dd>
-                        公益社団法人 日本臨床工学技士会<br>
-                        一般社団法人 共益型三重県臨床工学技士会<br>
-                        三重県
-                    </dd>
-                    
-                    <dt>大会事務局</dt>
-                    <dd>医療法人 永井病院 臨床工学室 内</dd>
-                    
-                    <dt>運営事務局</dt>
-                    <dd>医療法人豊田会 刈谷豊田総合病院 臨床工学科 内</dd>
-                </dl>
-                
-                <div style="margin-top: 20px;">
-                    <a href="contact.html" style="font-weight: bold; text-decoration: underline;">お問い合わせフォーム</a>
-                </div>
+                <p><strong>主催 :</strong> 手術室臨床工学技士 OR-CET情報交換会</p>
+                <p><strong>後援 :</strong> 公益社団法人 日本臨床工学技士会 / 一般社団法人 共益型三重県臨床工学技士会 / 三重県</p>                  
+                <p><strong>大会事務局 :</strong> 医療法人 永井病院 臨床工学室</p>
+                <p><strong>運営事務局 :</strong> 医療法人豊田会 刈谷豊田総合病院 臨床工学科</p>
+                <p><a href="contact.html" style="font-weight: bold; text-decoration: underline;">お問い合わせフォーム</a></p>
             </div>
-            
             <div class="footer-links">
                 <div class="sns-icons">
                     <a href="https://line.me/R/ti/p/@359yfnlu" target="_blank" class="sns-icon line" title="LINE"><i class="fab fa-line"></i></a>

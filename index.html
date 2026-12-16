@@ -12,7 +12,10 @@
     <link rel="stylesheet" href="css/style.css">
 
     <style>
-        /* === スマホ横揺れ（水平スクロール）完全防止 === */
+        /* === スムーススクロール ＆ スマホ横揺れ完全防止 === */
+        html {
+            scroll-behavior: smooth;
+        }
         html, body {
             overflow-x: hidden;
             width: 100%;
@@ -20,12 +23,51 @@
         *, *::before, *::after {
             box-sizing: border-box;
         }
+        section[id], div[id] {
+            scroll-margin-top: 90px; /* 固定ヘッダーにタイトルが隠れないように調整 */
+        }
         .whats-new-flat .text, .cool-dl dd, .footer-org-info dd {
             overflow-wrap: break-word;
             word-wrap: break-word;
             word-break: break-word;
         }
-        /* ======================================= */
+
+        /* === ページ内ジャンプナビゲーション === */
+        .page-jump-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px auto 10px;
+        }
+        .jump-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            color: #2c3e50;
+            border: 1px solid #cbd5e1;
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            transition: all 0.25s ease;
+        }
+        .jump-btn i {
+            color: #3498db;
+            font-size: 0.85rem;
+        }
+        .jump-btn:hover {
+            background: #2c3e50;
+            color: #fff;
+            border-color: #2c3e50;
+            transform: translateY(-2px);
+        }
+        .jump-btn:hover i {
+            color: #fff;
+        }
 
         /* What's New フラットデザイン（スクロール窓化） */
         .whats-new-flat { 
@@ -75,7 +117,7 @@
         .banner-link-card.placeholder { border: 2px dashed #cbd5e1; background: #f8fafc; color: #94a3b8; font-weight: normal; padding: 10px; }
         .banner-link-card.placeholder:hover { transform: translateY(-3px); box-shadow: 0 6px 15px rgba(0,0,0,0.05); border-color: var(--primary-color); color: var(--primary-color); }
 
-        /* === 三重県観光情報セクション === */
+        /* === 松阪・三重県 観光情報セクション === */
         .tourism-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -140,6 +182,90 @@
             display: block;
         }
 
+        /* === JACE37 告知セクション === */
+        .jace37-card {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+            border: 1px solid #bfdbfe;
+            border-left: 5px solid #2563eb;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.06);
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        .jace37-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.12);
+            border-color: #3b82f6;
+        }
+        .jace37-banner {
+            flex: 1;
+            max-width: 360px;
+            text-align: center;
+        }
+        .jace37-banner img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            display: block;
+        }
+        .jace37-info {
+            flex: 1.4;
+        }
+        .jace37-catch {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+        .jace37-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin: 0 0 12px 0;
+            line-height: 1.4;
+        }
+        .jace37-title span {
+            display: block;
+            font-size: 0.9rem;
+            color: #3b82f6;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .jace37-meta {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 15px 0;
+            font-size: 0.95rem;
+            color: #444;
+        }
+        .jace37-meta li {
+            margin-bottom: 6px;
+        }
+        .jace37-meta i {
+            color: #2563eb;
+            width: 20px;
+            text-align: center;
+            margin-right: 4px;
+        }
+        .jace37-link-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            color: #2563eb;
+            font-size: 0.95rem;
+        }
+
         /* === フッター組織情報のモダンレイアウト === */
         .footer-org-info { 
             margin: 0 0 20px 0; 
@@ -170,8 +296,23 @@
                 grid-template-columns: 1fr;
                 gap: 15px;
             }
+            .jace37-card {
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+                text-align: center;
+            }
+            .jace37-banner {
+                max-width: 100%;
+            }
+            .jace37-meta {
+                text-align: left;
+                display: inline-block;
+            }
         }
         @media (max-width: 576px) { 
+            .page-jump-nav { gap: 8px; margin-top: 20px; }
+            .jump-btn { font-size: 0.8rem; padding: 7px 12px; }
             .whats-new-flat li { flex-direction: column; padding: 12px 15px !important; }
             .whats-new-flat .date { margin-bottom: 4px !important; font-size: 0.9rem; }
             .whats-new-flat .text { font-size: 0.95rem; line-height: 1.5; }
@@ -211,9 +352,27 @@
             <img src="images/main-visual.jpg" alt="第16回 手術室臨床工学技士 OR-CET情報交換会" class="hero-image">
         </section>
 
+        <!-- ページ内ジャンプナビゲーション -->
+        <nav class="container" aria-label="ページ内メニュー">
+            <div class="page-jump-nav">
+                <a href="#overview" class="jump-btn"><i class="fas fa-chevron-down"></i> 開催概要</a>
+                <a href="#sponsor" class="jump-btn"><i class="fas fa-chevron-down"></i> 協賛企業一覧</a>
+                <a href="#web-exhibition" class="jump-btn"><i class="fas fa-chevron-down"></i> Web展示ブース</a>
+                <a href="#supporter" class="jump-btn"><i class="fas fa-chevron-down"></i> 後援一覧</a>
+                <a href="#tourism-info" class="jump-btn"><i class="fas fa-chevron-down"></i> 松阪・三重県 観光情報</a>
+                <a href="#jace37" class="jump-btn"><i class="fas fa-chevron-down"></i> JACE37</a>
+            </div>
+        </nav>
+
         <section class="whats-new container">
             <h2 class="section-title">What's New</h2>
             <ul class="whats-new-flat">
+                <li>
+                    <span class="date">2026.12.17</span>
+                    <span class="text">
+                        ご協賛いただける企業様向けに<a href="for-sponsors.html">「協賛企業の方へ」</a>ページを公開いたしました。当日の搬入・設営手順や持ち物チェックリストなどを掲載しておりますので、ご出展予定の企業様はぜひご確認ください。
+                    </span>
+                </li>
                 <li>
                     <span class="date">2026.12.01</span>
                     <span class="text">
@@ -281,7 +440,7 @@
             </ul>
         </section>
 
-        <section class="overview container" style="margin-top: 60px;">
+        <section id="overview" class="overview container" style="margin-top: 60px;">
             <h2 class="section-title">開催概要</h2>
             <div class="overview-wrapper">
                 <!-- 左側：開催概要テキスト -->
@@ -318,7 +477,7 @@
             </div>
         </section>
 
-        <section class="sponsor container" style="margin-top: 60px;">
+        <section id="sponsor" class="sponsor container" style="margin-top: 60px;">
             <h2 class="section-title">協賛企業</h2>
             <div class="banner-container-grid">
                 
@@ -337,7 +496,7 @@
                 <a href="exhibition.html#sponsor-ebmc" class="banner-link-card">
                     <img src="images/sponsor_ebmc.png" alt="イービーエム株式会社">   
                 </a>
-                
+
                 <a href="exhibition.html#sponsor-aw-east" class="banner-link-card">
                     <img src="images/sponsor_aw_east.png" alt="エア・ウォーター東日本株式会社">
                 </a>
@@ -506,6 +665,10 @@
                     <img src="images/sponsor_medikit.png" alt="メディキット株式会社">
                 </a>
 
+                <a href="exhibition.html#sponsor-medline" class="banner-link-card">
+                    <img src="images/sponsor_medline.png" alt="メドライン・ジャパン合同会社">
+                </a>
+
                 <a href="exhibition.html#sponsor-mehergen" class="banner-link-card">
                     <img src="images/sponsor_mehergen.png" alt="株式会社メハーゲン（メハーゲングループ）">
                 </a>
@@ -522,19 +685,23 @@
                     <img src="images/sponsor_lifescan.png" alt="LifeScan Japan株式会社">
                 </a>
 
+                <a href="exhibition.html#sponsor-livanova" class="banner-link-card">
+                    <img src="images/sponsor_livanova.png" alt="リヴァノヴァ株式会社">
+                </a>
+
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLScr3PELdZa9LwIKlYmm4lXgKYjmL-ztvn_4kZ0Myx6Rl1-rmg/viewform?usp=dialog" target="_blank" class="banner-link-card placeholder">
                     新規協賛企業様<br>随時募集中
                 </a>
             </div>
             
-            <div style="text-align: center; margin-top: 40px;">
+            <div id="web-exhibition" style="text-align: center; margin-top: 40px;">
                 <a href="exhibition.html" class="btn-register" style="font-size: 1.1rem; padding: 15px 40px; border-radius: 50px; background: #e74c3c;">
                     <i class="fas fa-door-open"></i> Web展示ブースを見る
                 </a>
             </div>
         </section>
 
-        <section class="supporter container" style="margin-top: 60px;">
+        <section id="supporter" class="supporter container" style="margin-top: 60px;">
             <h2 class="section-title">後援</h2>
             <div class="banner-container-grid">
                 
@@ -553,7 +720,7 @@
             </div>
         </section>
 
-        <section id="tourism-info" class="tourism container" style="margin-top: 60px; margin-bottom: 80px;">
+        <section id="tourism-info" class="tourism container" style="margin-top: 60px;">
             <h2 class="section-title">松阪・三重県 観光情報</h2>
             <div class="tourism-grid">
                 
@@ -620,6 +787,27 @@
                 </a>
 
             </div>
+        </section>
+
+        <section id="jace37" class="container" style="margin-top: 60px; margin-bottom: 80px;">
+            <h2 class="section-title">関連学会のご案内</h2>
+            <a href="https://www.pcoworks.jp/jace37_2027tokyo/" target="_blank" rel="noopener noreferrer" class="jace37-card">
+                <div class="jace37-banner">
+                    <img src="images/jace37_banner.png" alt="TOKYO 2027 JACE 第37回日本臨床工学会">
+                </div>
+                <div class="jace37-info">
+                    <span class="jace37-catch"><i class="fas fa-arrow-right"></i> OR-CETのあとはJACE37へ！</span>
+                    <h3 class="jace37-title">
+                        <span>TOKYO 2027 JACE</span>
+                        第37回日本臨床工学会
+                    </h3>
+                    <ul class="jace37-meta">
+                        <li><i class="far fa-calendar-alt"></i> <strong>会期：</strong>2027年5月8日(土)～5月9日(日)</li>
+                        <li><i class="fas fa-map-marker-alt"></i> <strong>会場：</strong>東京国際フォーラム</li>
+                    </ul>
+                    <span class="jace37-link-text">大会公式ホームページを見る <i class="fas fa-external-link-alt"></i></span>
+                </div>
+            </a>
         </section>
     </main>
 

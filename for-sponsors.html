@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>協賛企業の方へ | 第16回 手術室臨床工学技士 OR-CET情報交換会</title>
+    
+    <!-- フォントとアイコン -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* === フッター組織情報のモダンレイアウト === */
+        .footer-org-info { 
+            margin: 0 0 20px 0; 
+            font-size: 0.95rem; 
+            line-height: 1.8; 
+        }
+        .footer-org-info dt { 
+            font-weight: 700; 
+            font-size: 0.85rem; 
+            margin-top: 15px; 
+            margin-bottom: 2px; 
+            border-left: 3px solid #3498db;
+            padding-left: 8px; 
+            opacity: 0.9;
+        }
+        .footer-org-info dd { 
+            margin: 0 0 0 11px;
+        }
+        /* ======================================= */
+
+        /* === 協賛企業の方へ ページ固有スタイル === */
+        .sponsor-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .sponsor-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .sponsor-header .event-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 6px;
+        }
+        .sponsor-header .page-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 0 0 16px;
+        }
+        .sponsor-header .lead-text {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: #475569;
+        }
+
+        .info-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 28px 30px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        .info-card h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            border-left: 4px solid #3498db;
+            padding-left: 12px;
+            margin: 0 0 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-card h2 i {
+            color: #3498db;
+            font-size: 1.1rem;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .info-table th,
+        .info-table td {
+            border: 1px solid #e2e8f0;
+            padding: 12px 16px;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        .info-table th {
+            background: #f8fafc;
+            width: 28%;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .notice-box {
+            background: #fff8eb;
+            border-left: 4px solid #f59e0b;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-top: 16px;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #78350f;
+        }
+        .alert-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 14px 18px;
+            border-radius: 6px;
+            margin-top: 16px;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: #7f1d1d;
+        }
+        .sub-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-top: 12px;
+            font-size: 0.94rem;
+            line-height: 1.7;
+        }
+
+        .check-list {
+            padding-left: 20px;
+            margin: 0;
+            line-height: 1.9;
+            font-size: 0.95rem;
+            color: #334155;
+        }
+        .check-list li {
+            margin-bottom: 6px;
+        }
+
+        /* 搬入・設営ステップ */
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .step-item {
+            display: flex;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        .step-item:first-child {
+            padding-top: 4px;
+        }
+        .step-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .step-badge {
+            flex-shrink: 0;
+            background: #3498db;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            height: fit-content;
+            margin-top: 2px;
+        }
+        .step-content h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin: 0 0 4px;
+            color: #1e293b;
+        }
+        .step-content p {
+            margin: 0;
+            font-size: 0.94rem;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        /* 持ち物チェックリスト */
+        .packing-note {
+            font-size: 0.88rem;
+            color: #64748b;
+            margin: 0 0 16px;
+        }
+        .packing-group {
+            margin-bottom: 20px;
+        }
+        .packing-group:last-child {
+            margin-bottom: 0;
+        }
+        .packing-group h3 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #1e293b;
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin: 0 0 12px;
+        }
+        .packing-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 10px 20px;
+        }
+        .packing-list li label {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 0.94rem;
+            line-height: 1.5;
+            color: #334155;
+        }
+        .packing-list input[type="checkbox"] {
+            margin-top: 4px;
+            width: 16px;
+            height: 16px;
+            accent-color: #3498db;
+            flex-shrink: 0;
+        }
+        .packing-list input[type="checkbox"]:checked + span {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .contact-btn-wrap {
+            margin-top: 16px;
+            text-align: center;
+        }
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #3498db;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: opacity 0.2s ease;
+        }
+        .contact-btn:hover {
+            opacity: 0.88;
+        }
+
+        @media (max-width: 640px) {
+            .info-card {
+                padding: 20px 18px;
+            }
+            .info-table th,
+            .info-table td {
+                display: block;
+                width: 100%;
+            }
+            .info-table th {
+                border-bottom: none;
+                padding-bottom: 6px;
+            }
+            .info-table td {
+                padding-top: 6px;
+            }
+            .step-item {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body style="background-color: #f8f9fa;">
+
+    <!-- 共通ヘッダー -->
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <a href="index.html">第16回 手術室臨床工学技士 OR-CET情報交換会</a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">開催概要</a></li>
+                    <li><a href="greeting.html">ご挨拶</a></li>
+                    <li><a href="sankasya-annai.html">参加者案内</a></li>
+                    <li><a href="program.html">プログラム</a></li>
+                    <li><a href="guidelines.html">座長・発表者へ</a></li>
+                    <li><a href="abstract-submission.html">演題登録</a></li>
+                    <li><a href="venue.html">会場・周辺</a></li>
+                    <li><a href="registration.html" class="btn-register">参加登録</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 60px; padding-bottom: 80px;">
+        <div class="sponsor-wrapper">
+
+            <!-- ページヘッダー -->
+            <div class="sponsor-header">
+                <p class="event-title">第16回 手術室臨床工学技士 OR-CET情報交換会</p>
+                <h1 class="page-title">協賛企業の方へ</h1>
+                <p class="lead-text">
+                    このたびは本会にご協賛・ご協力いただき、誠にありがとうございます。<br>
+                    企業展示の搬入・会場仕様および各種協賛に関するご案内をまとめておりますので、<br>
+                    ご来場前にご確認くださいますようお願い申し上げます。
+                </p>
+            </div>
+
+            <!-- 1. 開催日時・展示会場・駐車場 -->
+            <section class="info-card">
+                <h2><i class="fas fa-map-marker-alt"></i>1. 開催日時・展示会場・駐車場</h2>
+                <table class="info-table">
+                    <tr>
+                        <th>開催日時</th>
+                        <td>2027年2月14日（日） 10:00〜15:30</td>
+                    </tr>
+                    <tr>
+                        <th>展示会場</th>
+                        <td>
+                            <strong>松阪市産業振興センター 2F 人材育成講座室</strong><br>
+                            〒515-0081 三重県松阪市本町2176<br>
+                            <a href="venue.html" style="color: #3498db; text-decoration: underline;">会場・アクセス詳細はこちら</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>作業可能時間帯<br>（搬入・搬出）</th>
+                        <td>
+                            <strong>午前8:30〜午後4:30</strong><br>
+                            <span style="font-size: 0.9rem; color: #64748b;">※会場の使用時間は9:00からですが、8:30より入館・準備開始が可能です。</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>駐車場（無料）</th>
+                        <td>
+                            センター裏に<strong>約40台分</strong>の専用駐車場がございます。<br>
+                            満車の場合は、近隣の<strong>「松阪市役所」駐車場</strong>をご利用ください（三重県松阪市殿町1340-1／休日のため比較的空きがある見込みです）。
+                        </td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- 2. 搬入経路・エレベーター仕様 -->
+            <section class="info-card">
+                <h2><i class="fas fa-truck-loading"></i>2. 搬入経路・エレベーター仕様</h2>
+                <table class="info-table">
+                    <tr>
+                        <th>搬入経路</th>
+                        <td>
+                            多数の機材を搬入される場合は、<strong>駐車場入口（センター横の通路）</strong>に一時的に車両を停め、<strong>正面入り口のスロープ</strong>をご利用のうえ、2F会場まで搬入をお願いいたします。
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>エレベーター仕様</th>
+                        <td>
+                            <strong>積載量：</strong>1000kg（定員15名）<br>
+                            <strong>出入口の開口寸法：</strong>横 90cm × 高さ 210cm
+                        </td>
+                    </tr>
+                </table>
+                <div class="alert-box">
+                    <strong><i class="fas fa-exclamation-circle" style="margin-right: 6px;"></i>大型機材搬入時のご注意：</strong><br>
+                    エレベーターの出入口開口寸法（<strong>横90cm × 高さ210cm</strong>）を超える大きさの機材は、エレベーターでの運搬ができませんのであらかじめご注意ください。
+                </div>
+            </section>
+
+            <!-- 3. 当日の搬入・設営手順 -->
+            <section class="info-card">
+                <h2><i class="fas fa-tasks"></i>3. 当日の搬入・設営手順</h2>
+                <ol class="step-list">
+                    <li class="step-item">
+                        <span class="step-badge">STEP 1</span>
+                        <div class="step-content">
+                            <h3>会場到着・荷下ろし（8:30より入館可能）</h3>
+                            <p>多数の機材を搬入される場合は、センター横の通路に一時停車し、正面入り口のスロープより搬入してください。荷下ろし後は速やかにセンター裏の専用駐車場（または松阪市役所駐車場）へご移動ください。</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">STEP 2</span>
+                        <div class="step-content">
+                            <h3>企業関係者受付</h3>
+                            <p>会場受付にてお名刺をご提出いただき、関係者用名札と小間番号をご確認ください。</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">STEP 3</span>
+                        <div class="step-content">
+                            <h3>ブース設営（2F 人材育成講座室）</h3>
+                            <p>指定の小間番号にて設営を開始してください。展示用パネルをご利用の場合は、3階倉庫より各自で会場への運搬をお願いいたします。</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">STEP 4</span>
+                        <div class="step-content">
+                            <h3>動作確認・安全確認</h3>
+                            <p>デモ機器やモニタの通電・動作確認を行い、空箱や資材が通路にはみ出さないよう机下等へ整理してください。</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-badge">STEP 5</span>
+                        <div class="step-content">
+                            <h3>展示終了・撤収（16:30まで完全撤収）</h3>
+                            <p>展示終了後、資材の搬出と原状回復をお願いいたします。ゴミ（段ボール・梱包材等）は原則としてお持ち帰りください。</p>
+                        </div>
+                    </li>
+                </ol>
+                <div class="notice-box">
+                    <strong><i class="fas fa-exclamation-triangle" style="margin-right: 6px;"></i>日曜日の施設管理体制に関するお願い：</strong><br>
+                    当日は日曜日につき、施設側の事務管理が外部（シルバー人材センター）へ委託されております。施設スタッフへの細かなご要望には対応しかねる場合がございますので、<strong>ご不明な点やお困りごとがございましたら、まずは主催者スタッフまでお声がけください。</strong>
+                </div>
+            </section>
+
+            <!-- 4. 無料備品・電源・Wi-Fi環境 -->
+            <section class="info-card">
+                <h2><i class="fas fa-plug"></i>4. 無料備品・電源・Wi-Fi環境</h2>
+                <table class="info-table">
+                    <tr>
+                        <th>無料備品<br>（2F 人材育成講座室）</th>
+                        <td>
+                            <ul class="check-list">
+                                <li><strong>長机（150cm × 45cm）：</strong>27台</li>
+                                <li><strong>椅子：</strong>54脚</li>
+                                <li><strong>展示用パネル（180cm × 90cm）：</strong>穴あきタイプ 23台 ／ 穴なしタイプ 29台</li>
+                            </ul>
+                            <p style="margin: 8px 0 0; font-size: 0.9rem; color: #b45309;">
+                                ※展示用パネルをご使用の際は、恐れ入りますが<strong>3階倉庫より各自で会場への運搬</strong>をお願いいたします。
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>電源・コンセント<br>（電気容量の確認）</th>
+                        <td>
+                            家庭用・業務用動力など、機器の電気容量に関する専門的なご確認が必要な場合は、施設の電気保安管理を委託されている下記担当窓口まで直接お問い合わせをお願いいたします。（施設側より保安協会へは連絡済みです）
+                            <div class="sub-box">
+                                <strong>一般社団法人 中部電気保安協会 松阪営業所</strong><br>
+                                担当：亀田 勉（カメダ ツトム）様<br>
+                                TEL：<a href="tel:0120550825" style="color: #3498db; font-weight: 700;">0120-550-825</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Wi-Fi環境</th>
+                        <td>
+                            <strong>松阪ケーブルテレビ提供のフリーWi-Fi</strong>をご利用いただけます。<br>
+                            <span style="font-size: 0.9rem; color: #64748b;">※接続用アプリ等のダウンロードが必要となり、1回の接続で約3時間ご利用可能です。</span>
+                        </td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- 5. 当日の持ち物チェックリスト -->
+            <section class="info-card">
+                <h2><i class="fas fa-clipboard-check"></i>5. 当日の持ち物チェックリスト</h2>
+                <p class="packing-note">※ 画面上でチェックを入れながらご準備いただけます（印刷にも対応しています）。</p>
+
+                <div class="packing-group">
+                    <h3>必須アイテム</h3>
+                    <ul class="packing-list">
+                        <li><label><input type="checkbox"><span>お名刺（受付提出用＋来場者交換用）</span></label></li>
+                        <li><label><input type="checkbox"><span>展示機器・デモ機・サンプル一式</span></label></li>
+                        <li><label><input type="checkbox"><span>製品カタログ・パンフレット・チラシ</span></label></li>
+                        <li><label><input type="checkbox"><span>延長コード・電源タップ（電源利用の場合）</span></label></li>
+                        <li><label><input type="checkbox"><span>養生テープ（配線固定用・床面保護用）</span></label></li>
+                    </ul>
+                </div>
+
+                <div class="packing-group">
+                    <h3>あると便利なアイテム（必要に応じて）</h3>
+                    <ul class="packing-list">
+                        <li><label><input type="checkbox"><span>テーブルクロス（長机サイズ：150cm×45cm）</span></label></li>
+                        <li><label><input type="checkbox"><span>PC・モニタ・接続ケーブル（HDMI等）</span></label></li>
+                        <li><label><input type="checkbox"><span>卓上POP・カタログスタンド・バナースタンド</span></label></li>
+                        <li><label><input type="checkbox"><span>搬入・搬出用の台車</span></label></li>
+                        <li><label><input type="checkbox"><span>着払い伝票・ガムテープ（会場から発送される場合）</span></label></li>
+                        <li><label><input type="checkbox"><span>アンケート用紙・筆記用具・クリップボード</span></label></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 6. 共催セミナー・協賛費に関するご案内 -->
+            <section class="info-card">
+                <h2><i class="fas fa-file-invoice-dollar"></i>6. 共催セミナー・協賛費に関するご案内</h2>
+                <ul class="check-list">
+                    <li><strong>ランチョンセミナー：</strong>会場カーペット保護の規定により、軽食形式でのご提供をお願いしております。</li>
+                    <li><strong>請求書・領収書：</strong>お申し込み時の内容に基づき事務局より順次送付しております。</li>
+                    <li><strong>インボイス制度：</strong>当会は適格請求書発行事業者ではないため、<strong>インボイス制度には対応しておりません</strong>。あらかじめご了承ください。</li>
+                    <li><strong>振込手数料：</strong>お振込み手数料は貴社にてご負担くださいますようお願い申し上げます。</li>
+                </ul>
+            </section>
+
+            <!-- 7. お問い合わせ -->
+            <section class="info-card">
+                <h2><i class="fas fa-envelope"></i>7. お問い合わせ</h2>
+                <p style="font-size: 0.95rem; color: #334155; line-height: 1.8; margin: 0 0 12px;">
+                    企業展示の搬入・設営、共催セミナー、請求書・領収書などに関するご不明点は、下記のお問い合わせフォームよりご連絡ください。
+                </p>
+                <div class="contact-btn-wrap">
+                    <a href="contact.html" class="contact-btn">
+                        <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>お問い合わせフォームへ
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 共通フッター -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-info">
+                <!-- かっこよく整えたリスト構造（dl/dt/dd）に変更 -->
+                <dl class="footer-org-info">
+                    <dt>主催</dt>
+                    <dd>手術室臨床工学技士(OR-CET)情報交換会</dd>
+                    
+                    <dt>後援</dt>
+                    <dd>
+                        公益社団法人 日本臨床工学技士会<br>
+                        一般社団法人 共益型三重県臨床工学技士会<br>
+                        三重県
+                    </dd>
+                    
+                    <dt>大会事務局</dt>
+                    <dd>医療法人 永井病院 臨床工学室 内</dd>
+                    
+                    <dt>運営事務局</dt>
+                    <dd>医療法人豊田会 刈谷豊田総合病院 臨床工学科 内</dd>
+                </dl>
+                
+                <div style="margin-top: 20px;">
+                    <a href="contact.html" style="font-weight: bold; text-decoration: underline;">お問い合わせフォーム</a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <div class="sns-icons">
+                    <a href="https://line.me/R/ti/p/@359yfnlu" target="_blank" class="sns-icon line" title="LINE"><i class="fab fa-line"></i></a>
+                    <a href="https://www.instagram.com/orcet_jyouhou?igsh=NG1iZGs3eHVpaXp5" target="_blank" class="sns-icon instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/1Dc1HNvj1V/?mibextid=wwXIfr" target="_blank" class="sns-icon fb-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+                <a href="links.html" class="related-link">関連リンク</a>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <small>Copyright &copy; 2027 The 16th OR-CET Information Exchange Meeting. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <!-- トップに戻るボタン用JS -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>

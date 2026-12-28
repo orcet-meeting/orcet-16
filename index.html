@@ -118,6 +118,241 @@
         .whats-new-flat::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
         .whats-new-flat::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
+        /* === 公式Instagram リッチカード・オルシー動画・横流れギャラリー === */
+        .insta-section-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 28px 32px;
+            border: 2px solid transparent;
+            background-image: linear-gradient(#fff, #fff), linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: 0 8px 24px rgba(220, 39, 67, 0.08);
+        }
+        .insta-promo-header {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            text-decoration: none;
+            color: #333;
+        }
+        .insta-avatar-wrap {
+            flex-shrink: 0;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            box-shadow: 0 4px 12px rgba(220, 39, 67, 0.2);
+        }
+        .insta-avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            background: #fff;
+            display: block;
+        }
+        .insta-promo-body { flex: 1; }
+        .insta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #dc2743;
+            background: #fff0f3;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 8px;
+        }
+        .insta-promo-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #2c3e50;
+            margin: 0 0 8px 0;
+            line-height: 1.4;
+        }
+        .insta-promo-desc {
+            font-size: 0.92rem;
+            color: #555;
+            line-height: 1.6;
+            margin: 0 0 12px 0;
+        }
+        .insta-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 9px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(220, 39, 67, 0.25);
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+        .insta-cta-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.92;
+            color: #fff;
+        }
+
+        /* オルシー動画エリア */
+        .orshy-video-wrap {
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px dashed #e2e8f0;
+        }
+        .orshy-video-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .orshy-video-label {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #2c3e50;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .orshy-video-label i {
+            color: #e74c3c;
+            font-size: 1.1rem;
+        }
+        .orshy-video-box {
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.15);
+            max-width: 720px; /* 縦長リール動画の場合は 340px くらいに調整してください */
+            margin: 0 auto;
+        }
+        .orshy-video-box video {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 480px;
+            background: #000;
+        }
+
+        /* 横スクロールギャラリー部分 */
+        .insta-gallery-wrap {
+            position: relative;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px dashed #e2e8f0;
+        }
+        .insta-gallery-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .insta-gallery-track {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding-bottom: 8px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .insta-gallery-track::-webkit-scrollbar {
+            display: none;
+        }
+        .insta-thumb-item {
+            flex: 0 0 180px;
+            aspect-ratio: 4 / 5;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            scroll-snap-align: start;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: block;
+            background: #f8fafc;
+        }
+        .insta-thumb-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+        }
+        .insta-thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .insta-new-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: #e74c3c;
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 50px;
+            letter-spacing: 0.05em;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            z-index: 2;
+        }
+        .insta-thumb-item::after {
+            content: "\f16d";
+            font-family: "Font Awesome 6 Brands";
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        .insta-nav-btn {
+            position: absolute;
+            top: 56%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #cbd5e1;
+            color: #2c3e50;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: all 0.2s ease;
+        }
+        .insta-nav-btn:hover {
+            background: #dc2743;
+            color: #fff;
+            border-color: #dc2743;
+        }
+        .insta-nav-prev { left: -14px; }
+        .insta-nav-next { right: -14px; }
+
         /* 開催概要 ＆ ポスターレイアウト */
         .overview-wrapper { display: flex; gap: 30px; align-items: stretch; margin-top: 20px; }
         .overview-info { flex: 1.5; background: #fff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 35px; border-top: 5px solid #2c3e50; }
@@ -320,6 +555,11 @@
             .overview-poster { margin-top: 20px; }
         }
         @media (max-width: 768px) {
+            .insta-section-box { padding: 22px 16px; }
+            .insta-promo-header { flex-direction: column; text-align: center; gap: 16px; }
+            .insta-thumb-item { flex: 0 0 145px; }
+            .insta-nav-prev { left: -6px; }
+            .insta-nav-next { right: -6px; }
             .tourism-grid {
                 grid-template-columns: 1fr;
                 gap: 15px;
@@ -397,6 +637,12 @@
             <h2 class="section-title">What's New</h2>
             <ul class="whats-new-flat">
                 <li>
+                    <span class="date">2026.12.28</span>
+                    <span class="text">
+                        第16回OR-CET専用の <a href="https://www.instagram.com/orcet.16?hvrq=djF1ejF0ZTg3cXBo&utm_source=qr" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" style="color: #E1306C;"></i> 公式Instagram（@orcet.16）</a> をスタートしました！公式マスコットキャラクター<strong>「オルシー」</strong>と一緒に大会の見どころをお届けします。ぜひフォローしてね！
+                    </span>
+                </li>
+                <li>
                     <span class="date">2026.12.17</span>
                     <span class="text">
                         ご協賛いただける企業様向けに<a href="for-sponsors.html">「協賛企業の方へ」</a>ページを公開いたしました。当日の搬入・設営手順や持ち物チェックリストなどを掲載しておりますので、ご出展予定の企業様はぜひご確認ください。
@@ -469,6 +715,61 @@
             </ul>
         </section>
 
+        <!-- 公式Instagram・オルシー動画・自動最新順ギャラリー -->
+        <section id="official-instagram" class="container" style="margin-top: 50px;">
+            <div class="insta-section-box">
+                <!-- 上段：アカウント紹介 -->
+                <div class="insta-promo-header">
+                    <div class="insta-avatar-wrap">
+                        <img src="images/orshy_icon.png" alt="第16回OR-CET公式マスコット オルシー">
+                    </div>
+                    <div class="insta-promo-body">
+                        <span class="insta-badge"><i class="fab fa-instagram"></i> OFFICIAL INSTAGRAM @orcet.16</span>
+                        <h3 class="insta-promo-title">第16回OR-CET 公式Instagram スタート！</h3>
+                        <p class="insta-promo-desc">
+                            公式マスコットキャラクター<strong>「オルシー」</strong>と一緒に、手術室CEのリアルや大会の見どころ、松阪・三重の楽しみ方を発信中！
+                        </p>
+                        <a href="https://www.instagram.com/orcet.16?hvrq=djF1ejF0ZTg3cXBo&utm_source=qr" target="_blank" rel="noopener noreferrer" class="insta-cta-btn">
+                            <i class="fab fa-instagram"></i> @orcet.16 をフォローする
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 中段：オルシー動画シアター -->
+                <div class="orshy-video-wrap">
+                    <div class="orshy-video-header">
+                        <span class="orshy-video-label"><i class="fas fa-film"></i> オルシー公式プロモーション動画</span>
+                        <span style="font-size: 0.78rem; color: #64748b;">※音声が出ます。再生ボタンでお楽しみください</span>
+                    </div>
+                    <div class="orshy-video-box">
+                        <video controls playsinline preload="metadata" poster="images/orshy_movie_poster.jpg">
+                            <source src="videos/orshy_movie.mp4" type="video/mp4">
+                            お使いのブラウザは動画再生に対応していません。
+                        </video>
+                    </div>
+                </div>
+
+                <!-- 下段：横スクロール投稿ギャラリー（JSで最新順に自動生成） -->
+                <div class="insta-gallery-wrap">
+                    <div class="insta-gallery-label">
+                        <span><i class="fas fa-images"></i> ALL POSTS（最新順）</span>
+                        <span style="font-weight: normal; font-size: 0.78rem;">横にスワイプ / クリックで過去の投稿もすべて見られます →</span>
+                    </div>
+
+                    <button type="button" class="insta-nav-btn insta-nav-prev" aria-label="前へ" onclick="scrollInstaGallery(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+
+                    <!-- ↓ JavaScriptで最新投稿から自動で並びます ↓ -->
+                    <div class="insta-gallery-track" id="instaGalleryTrack"></div>
+
+                    <button type="button" class="insta-nav-btn insta-nav-next" aria-label="次へ" onclick="scrollInstaGallery(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
         <section id="overview" class="overview container" style="margin-top: 60px;">
             <h2 class="section-title">開催概要</h2>
             <div class="overview-wrapper">
@@ -524,6 +825,14 @@
 
                 <a href="exhibition.html#sponsor-ebmc" class="banner-link-card">
                     <img src="images/sponsor_ebmc.png" alt="イービーエム株式会社">   
+                </a>
+
+                <a href="exhibition.html#sponsor-traceability" class="banner-link-card">
+                    <img src="images/sponsor_traceability.png" alt="医療トレーサビリティ推進協議会">
+                </a>
+
+                <a href="exhibition.html#sponsor-wing" class="banner-link-card">
+                    <img src="images/sponsor_wing.png" alt="ウィング株式会社">
                 </a>
 
                 <a href="exhibition.html#sponsor-aw-east" class="banner-link-card">
@@ -881,5 +1190,64 @@
     </footer>
     <a href="#" id="page-top" class="page-top"><i class="fas fa-chevron-up"></i></a>
     <script src="js/main.js"></script>
+    <script>
+        // ==========================================
+        // Instagram投稿リスト（新しい投稿を一番下に1行足すだけ！）
+        // 自動で逆順になり、一番下の最新投稿が「一番左（先頭）」に表示されます
+        // ==========================================
+        const instaAccountUrl = "https://www.instagram.com/orcet.16?hvrq=djF1ejF0ZTg3cXBo&utm_source=qr";
+
+        const instaPosts = [
+            { img: "images/insta_01.jpg", alt: "Instagram投稿1", url: instaAccountUrl },
+            { img: "images/insta_02.jpg", alt: "Instagram投稿2", url: instaAccountUrl },
+            { img: "images/insta_03.jpg", alt: "Instagram投稿3", url: instaAccountUrl },
+            { img: "images/insta_04.jpg", alt: "Instagram投稿4", url: instaAccountUrl },
+            { img: "images/insta_05.jpg", alt: "Instagram投稿5", url: instaAccountUrl },
+            { img: "images/insta_06.jpg", alt: "Instagram投稿6", url: instaAccountUrl }
+            // ↑ 新しい投稿が増えたら、カンマ(,)を付けて下にどんどん足していけばOK！
+        ];
+
+        // ページ読み込み時に最新順（逆順）でギャラリーを自動生成
+        document.addEventListener("DOMContentLoaded", function() {
+            const track = document.getElementById("instaGalleryTrack");
+            if (!track) return;
+
+            const latestFirstPosts = [...instaPosts].reverse();
+
+            latestFirstPosts.forEach((post, index) => {
+                const a = document.createElement("a");
+                a.href = post.url || instaAccountUrl;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.className = "insta-thumb-item";
+
+                if (index === 0) {
+                    const badge = document.createElement("span");
+                    badge.className = "insta-new-badge";
+                    badge.textContent = "NEW";
+                    a.appendChild(badge);
+                }
+
+                const img = document.createElement("img");
+                img.src = post.img;
+                img.alt = post.alt || "OR-CET Instagram投稿";
+                img.loading = "lazy";
+
+                a.appendChild(img);
+                track.appendChild(a);
+            });
+        });
+
+        // 左右ボタンでの横スクロール
+        function scrollInstaGallery(direction) {
+            const track = document.getElementById("instaGalleryTrack");
+            if (!track) return;
+            const scrollAmount = 380;
+            track.scrollBy({
+                left: direction * scrollAmount,
+                behavior: "smooth"
+            });
+        }
+    </script>
 </body>
 </html>
